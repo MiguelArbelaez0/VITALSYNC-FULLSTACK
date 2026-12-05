@@ -1,6 +1,10 @@
 import os
 
 DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql+psycopg://vitalsync:local_demo_change_me@localhost:5488/vitalsync')
+for scheme in ('postgresql://', 'postgres://'):
+    if DATABASE_URL.startswith(scheme):
+        DATABASE_URL = 'postgresql+psycopg://' + DATABASE_URL.removeprefix(scheme)
+        break
 DEMO_MODE = os.getenv('DEMO_MODE', 'false').lower() == 'true'
 HOLD_MINUTES = int(os.getenv('HOLD_MINUTES', '10'))
 CANCELLATION_HOURS = int(os.getenv('CANCELLATION_HOURS', '2'))
