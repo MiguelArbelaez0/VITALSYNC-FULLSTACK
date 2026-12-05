@@ -26,6 +26,20 @@ Construimos una aplicación integral con una **interfaz compartida de autenticac
 
 Este proyecto demuestra especialmente el trabajo con **reglas de negocio, autorización por usuario y recurso, transacciones, interfaces conectadas a una API, pruebas automatizadas y despliegues reproducibles**.
 
+## Caso de estudio y recorrido de la demo
+
+**Reto.** En un proyecto de Ingeniería de Sistemas en CEIPA, el equipo reprodujo procesos de citas y videoconsultas para pacientes, médicos y personal administrativo.
+
+**Mi contribución.** Trabajé en la preparación de la demo en Render y en la revisión del flujo de videoconsultas. En la entrega v1.2.0 contribuí a verificar el acceso del paciente con Google y el recorrido de la cita hasta su finalización. [Cambios del despliegue](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/5) · [Entrega v1.2.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/6).
+
+**Decisión técnica.** La API comprueba el rol y el acceso a cada cita. La demo usa cuentas ficticias y medios sintéticos para verificar el recorrido del paciente y el médico hasta el historial.
+
+1. Abre la [demo académica](https://vitalsync-demo.onrender.com/login) y selecciona **Continuar con Google** para entrar como paciente. Para una cuenta nueva, completa el registro con datos ficticios.
+2. En **Mis citas**, elige **Prueba una videollamada ahora**, selecciona al médico de demostración y pulsa **Confirmar y entrar**. Deberías ver la sala de LiveKit.
+3. Usa la [captura de la consulta finalizada](docs/screenshots/livekit-finished-desktop.png) para ver el resultado del flujo. La finalización desde la agenda requiere una cuenta médica autorizada.
+
+[Ver más capturas](#recorrido-visual) · [Consultar OpenAPI](https://vitalsync-demo.onrender.com/docs)
+
 ## Demo en Render
 
 React y FastAPI comparten un dominio HTTPS. El despliegue usa PostgreSQL independiente y LiveKit Cloud. Usa únicamente datos ficticios en esta demo. Si el servicio gratuito lleva un tiempo inactivo, la primera carga puede tardar.
