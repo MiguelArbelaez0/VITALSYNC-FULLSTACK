@@ -10,7 +10,7 @@ if (-not (Test-Path -LiteralPath '.env')) {
 & .\infrastructure\Configure-LiveKit.ps1
 
 $previousTestName = $env:VITALSYNC_TEST_DATABASE_NAME
-$env:VITALSYNC_TEST_DATABASE_NAME = 'vitalsync_test_audit_' + (Get-Date -Format 'yyyyMMddHHmmss')
+$env:VITALSYNC_TEST_DATABASE_NAME = 'vitalsync_test_audit_' + [guid]::NewGuid().ToString('N')
 $composeArgs = @('-p','vitalsync','-f','docker-compose.yml','-f','infrastructure/compose.test.yml','-f','infrastructure/compose.video-test.yml')
 if ($GoogleProviderFixture) { $composeArgs += @('-f','infrastructure/compose.google-test.yml') }
 $configText = docker compose @composeArgs config --format json

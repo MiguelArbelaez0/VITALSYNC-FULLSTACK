@@ -6,7 +6,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Compose invalido.' }
 $config = ($configText -join "`n") | ConvertFrom-Json
 $dbUser = $config.services.db.environment.POSTGRES_USER
 $dbName = $config.services.db.environment.POSTGRES_DB
-$testDatabaseName = 'vitalsync_test_audit_' + (Get-Date -Format 'yyyyMMddHHmmss')
+$testDatabaseName = 'vitalsync_test_audit_' + [guid]::NewGuid().ToString('N')
 $create = docker compose -p vitalsync exec -T db psql -U $dbUser -d $dbName -c "CREATE DATABASE $testDatabaseName"
 if ($LASTEXITCODE -ne 0) { throw 'No fue posible crear la base temporal aislada; no se truncaron bases existentes.' }
 $previousTestUrl = $env:TEST_DATABASE_URL
