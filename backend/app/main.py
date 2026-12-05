@@ -23,7 +23,7 @@ from app.routers.google_auth import router as google_router
 from app.routers.medical_registration import router as medical_registration_router
 from app.routers.simulation import admin_router as simulation_admin_router, router as simulation_router
 
-app = FastAPI(title='VITALSYNC · Portales integrados', version='1.1.0')
+app = FastAPI(title='VITALSYNC · Portales integrados', version='1.2.0')
 app.include_router(doctor_router)
 app.include_router(admin_router)
 app.include_router(recovery_router)

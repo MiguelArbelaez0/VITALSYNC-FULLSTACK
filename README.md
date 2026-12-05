@@ -1,7 +1,9 @@
 # VITALSYNC
 
-> **Estado:** Completado  
-> **Versión:** `v1.1.0 (release)`  
+> **Estado:** Proyecto académico completado y disponible en Render
+>
+> **Versión:** `v1.2.0`
+>
 > **Tecnologías:** React · TypeScript · FastAPI · PostgreSQL · Docker · LiveKit
 
 ### Plataforma web de gestión de citas y videoconsultas
@@ -10,7 +12,7 @@
 
 **React · TypeScript · FastAPI · PostgreSQL · Docker · LiveKit**
 
-[**Explorar las funcionalidades**](#funcionalidades) · [**Ver las capturas**](#recorrido-visual) · [**Ejecutar el proyecto**](#ejecución-local) · [**Consultar las pruebas**](#pruebas-y-validación) · [**Versión 1.1.0**](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.1.0)
+[**Abrir la demo en Render**](https://vitalsync-demo.onrender.com/login) · [**Ver las rutas públicas**](#demo-en-render) · [**Ejecutar el proyecto**](#ejecución-local) · [**Consultar las pruebas**](#pruebas-y-validación) · [**Versión 1.2.0**](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.2.0)
 
 ![Interfaz de videoconsulta de VITALSYNC en un entorno de prueba](docs/screenshots/livekit-room-desktop.png)
 
@@ -23,6 +25,46 @@ La actividad consistió en llevar el **análisis y diseño de sistemas** a una a
 Construimos una aplicación integral con una **interfaz compartida de autenticación**, tres portales conectados a una misma base de datos, reglas de reserva y pagos simulados. Como mejoras, añadimos aprobación de cuentas médicas, videoconsultas mediante WebRTC y una sala privada para probar la comunicación **sin crear citas ni realizar pagos**.
 
 Este proyecto demuestra especialmente el trabajo con **reglas de negocio, autorización por usuario y recurso, transacciones, interfaces conectadas a una API, pruebas automatizadas y despliegues reproducibles**.
+
+## Demo en Render
+
+React y FastAPI comparten un dominio HTTPS. El despliegue usa PostgreSQL independiente y LiveKit Cloud. Usa únicamente datos ficticios en esta demo. Si el servicio gratuito lleva un tiempo inactivo, la primera carga puede tardar.
+
+| Ruta pública | Uso |
+| --- | --- |
+| [/login](https://vitalsync-demo.onrender.com/login) | Acceso con correo y contraseña. Google está disponible para pacientes |
+| [/auth](https://vitalsync-demo.onrender.com/auth) | Registro de pacientes e inicio de sesión |
+| [/portal](https://vitalsync-demo.onrender.com/portal) | Portal y citas del paciente |
+| [/doctor](https://vitalsync-demo.onrender.com/doctor) | Agenda y videoconsultas del médico |
+| [/admin](https://vitalsync-demo.onrender.com/admin) | Portal de administración |
+| [/docs](https://vitalsync-demo.onrender.com/docs) | Documentación interactiva de FastAPI |
+| [/openapi.json](https://vitalsync-demo.onrender.com/openapi.json) | Contrato OpenAPI del servicio desplegado |
+| [/api/health](https://vitalsync-demo.onrender.com/api/health) | Salud de la API y conectividad con PostgreSQL |
+
+Los portales redirigen al inicio de sesión si hace falta autenticación. Los permisos también se verifican en FastAPI.
+
+### Registro con Google
+
+1. En [Iniciar sesión](https://vitalsync-demo.onrender.com/login), selecciona **Continuar con Google** y elige tu cuenta.
+2. Para una cuenta nueva, completa el formulario de paciente con datos ficticios de la demo compatibles con la validación de cédula colombiana y teléfono. Lee y acepta el aviso de privacidad para crear el perfil.
+3. Si ya tienes un perfil de paciente, entra con contraseña y vincula Google desde **Mi perfil → Acceso con Google** para conservar tus citas y tu historial.
+
+El cliente Google admite audiencia externa y utiliza Google Identity Services para identidad básica. El flujo verifica el token de Google y admite perfiles de paciente distintos. Las cuentas médicas y administrativas utilizan su acceso asignado. Consulta los requisitos de Google para [audiencia y modo de prueba](https://support.google.com/cloud/answer/15549945) y la [guía de despliegue](docs/RENDER-DEMO.md).
+
+### Cita instantánea de principio a fin
+
+Con el paciente ficticio autorizado, abre **Mis citas → Prueba una videollamada ahora**, selecciona al médico de demostración y pulsa **Confirmar y entrar**. En otra sesión, abre la misma cita en **Mi agenda** desde el portal médico. Entra a la sala desde ambos perfiles y finaliza desde el médico. La consulta sale de **Próximas** y queda en **Historial · Finalizadas** del paciente y **Realizadas e incidencias** del médico. La consulta académica no realiza cobros.
+
+| Método y ruta de API | Función |
+| --- | --- |
+| `POST /api/auth/google/challenge` y `POST /api/auth/google/exchange` | Iniciar y verificar el acceso con Google |
+| `POST /api/auth/google/register` | Completar un registro nuevo de paciente |
+| `GET /api/demo/livekit/doctors` y `POST /api/demo/livekit-sessions` | Listar médicos de demostración y crear una cita instantánea autorizada |
+| `GET /api/appointments?view=completed` | Historial de finalizadas del paciente |
+| `GET /api/doctor/appointments?view=history` | Historial de la agenda médica |
+| `POST /api/doctor/appointments/{appointment_id}/livekit-finalize` | Finalizar la consulta desde el médico |
+
+La validación en Render cubrió acceso real con Google para una cuenta vinculada, creación de la cita, agenda médica, audio y video sintéticos, finalización y persistencia en ambos historiales. Las pruebas automatizadas de registro nuevo usan identidades firmadas por un proveedor de pruebas.
 
 ## Funcionalidades
 
@@ -85,7 +127,8 @@ La base de datos mantiene el historial administrativo y los estados de las citas
 | Comprobación | Resultado documentado |
 | --- | --- |
 | Pruebas del servidor con PostgreSQL aislado | **200 aprobadas** |
-| Pruebas de la interfaz | **66 aprobadas** |
+| Pruebas de la interfaz | **67 aprobadas** |
+| Registro y acceso con Google | Dos cuentas nuevas independientes con proveedor de pruebas y acceso real en Render con cuenta vinculada |
 | Compilación React y TypeScript | **Correcta** |
 | Pruebas de extremo a extremo | Registro, aprobación médica, reservas, videoconsultas, reconexión, finalización y simulación |
 | Simulación audiovisual | Dos sesiones con medios sintéticos; prueba de pantalla compartida |
@@ -169,6 +212,7 @@ Las pruebas de integración utilizan bases separadas de la base principal. No ej
 | --- | --- |
 | [v1.0.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.0.0) | Portales de paciente, médico y administrador; citas, pagos simulados e historial |
 | [v1.1.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.1.0) | Registro e inicio de sesión unificados, acceso de pacientes con Google, LiveKit y salas de simulación sin cita |
+| [v1.2.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.2.0) | Demo HTTPS en Render con PostgreSQL aislado y LiveKit Cloud, acceso Google y cita instantánea verificada en los dos portales |
 
 ## Alcance académico y uso responsable
 

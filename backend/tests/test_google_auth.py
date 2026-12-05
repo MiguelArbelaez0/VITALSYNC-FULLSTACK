@@ -64,6 +64,27 @@ def test_new_google_patient_registration_and_login(client, provider):
         identity = db.get(GoogleIdentity, 'google-sub-patient')
         assert db.get(Patient, identity.user_id).document_number == '1122334455'
 
+def test_distinct_google_accounts_can_register_separate_patients(provider):
+    users = []
+    for index in (1, 2):
+        with TestClient(app) as browser:
+            nonce = challenge(browser)
+            token = provider(nonce, sub=f'google-new-{index}', email=f'google-new-{index}@example.com')
+            verified = exchange(browser, nonce, token)
+            assert verified.status_code == 200
+            assert verified.json()['registration_required'] is True
+            created = browser.post('/api/auth/google/register', headers=ORIGIN, json={
+                'challenge': nonce,
+                'document_number': f'112233440{index}',
+                'phone': '3001234567',
+                'privacy_accepted': True,
+            })
+            assert created.status_code == 201, created.text
+            users.append(created.json()['id'])
+            assert browser.get('/api/auth/me').json()['email'] == f'google-new-{index}@example.com'
+    assert users[0] != users[1]
+
+
 @pytest.mark.parametrize('overrides', [
     {'aud': 'another-client'}, {'iss': 'https://evil.example'}, {'exp': 1},
     {'email_verified': False}, {'sub': ''}, {'nonce': 'attacker-nonce'},
