@@ -30,9 +30,13 @@ Este proyecto demuestra especialmente el trabajo con **reglas de negocio, autori
 
 **Reto.** En un proyecto de Ingeniería de Sistemas en CEIPA, el equipo reprodujo procesos de citas y videoconsultas para pacientes, médicos y personal administrativo.
 
-**Mi contribución.** Trabajé en la preparación de la demo en Render y en la revisión del flujo de videoconsultas. En la entrega v1.2.0 contribuí a verificar el acceso del paciente con Google y el recorrido de la cita hasta su finalización. [Cambios del despliegue](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/5) · [Entrega v1.2.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/6).
+[Ver la demo breve (1 min 12 s, MP4)](https://raw.githubusercontent.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/develop/docs/demo/vitalsync-demo.mp4) · [Abrir la demo interactiva](https://vitalsync-demo.onrender.com/login)
 
-**Decisión técnica.** La API comprueba el rol y el acceso a cada cita. La demo usa cuentas ficticias y medios sintéticos para verificar el recorrido del paciente y el médico hasta el historial.
+El video recorre el flujo con capturas de la aplicación y datos ficticios. También puedes seguir la guía escrita de esta sección.
+
+**Mi contribución.** En las videoconsultas programadas, la sala solo se habilitaba cinco minutos antes. Ajusté la regla de ingreso para que el paciente titular y el médico asignado puedan entrar antes de la hora. La API conserva la verificación de acceso a la cita y el bloqueo de consultas cerradas o vencidas. En React ajusté la interfaz para mostrar una sola vez el motivo devuelto por la API. [PR #3](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/3).
+
+**Verificación.** El PR registra cinco pruebas de LiveKit y la compilación de React. El cambio incluye una prueba de regresión que permite el ingreso anticipado de ambos participantes autorizados y rechaza el ingreso tras el vencimiento. La entrega v1.2.0 verificó el acceso del paciente con Google y el flujo de videoconsulta hasta la finalización en la demo de Render. [Cambios y pruebas del PR #3](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/3/files) · [Entrega v1.2.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/6).
 
 1. Abre la [demo académica](https://vitalsync-demo.onrender.com/login) y selecciona **Continuar con Google** para entrar como paciente. Para una cuenta nueva, completa el registro con datos ficticios.
 2. En **Mis citas**, elige **Prueba una videollamada ahora**, selecciona al médico de demostración y pulsa **Confirmar y entrar**. Deberías ver la sala de LiveKit.
