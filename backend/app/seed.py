@@ -61,12 +61,17 @@ def seed():
                     doctor_id = db.execute(legacy_doctors.insert().values(name=name, specialty_id=ids[i], bio=bio, modalities=['PRESENCIAL','VIRTUAL'], enabled=True).returning(legacy_doctors.c.id)).scalar_one()
                     d = SimpleNamespace(id=doctor_id, modalities=['PRESENCIAL','VIRTUAL'])
             today = datetime.now(ZoneInfo('America/Bogota')).replace(hour=9, minute=0, second=0, microsecond=0)
+            # Read the bounded schedule once per doctor, preserving edited slots.
+            existing = set(db.scalars(select(Availability.starts_at).where(
+                Availability.doctor_id == d.id,
+                Availability.starts_at >= today + timedelta(days=1),
+                Availability.starts_at < today + timedelta(days=22),
+            )))
             for day in range(1, 22):
                 for hour in [9, 10, 11, 14, 15, 16]:
                     start = (today + timedelta(days=day)).replace(hour=hour)
-                    if not db.scalar(select(Availability.id).where(Availability.doctor_id == d.id, Availability.starts_at == start)):
-                        modes = d.modalities
-                        db.add(Availability(doctor_id=d.id, starts_at=start, ends_at=start + timedelta(minutes=30), published_by=admin.id, modalities=modes))
+                    if start not in existing:
+                        db.add(Availability(doctor_id=d.id, starts_at=start, ends_at=start + timedelta(minutes=30), published_by=admin.id, modalities=d.modalities))
             blocked = (today + timedelta(days=1)).replace(hour=11)
             if not db.scalar(select(DoctorBlock.id).where(DoctorBlock.doctor_id == d.id, DoctorBlock.starts_at == blocked)):
                 db.add(DoctorBlock(doctor_id=d.id, starts_at=blocked, ends_at=blocked + timedelta(minutes=30), reason='Bloqueo administrativo de demostración'))

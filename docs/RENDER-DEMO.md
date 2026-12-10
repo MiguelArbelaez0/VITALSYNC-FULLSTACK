@@ -28,6 +28,18 @@ Referencias oficiales: [servicios web de Render](https://render.com/docs/web-ser
 
 El seed crea el paciente ficticio que puede iniciar una cita instantánea y un administrador local de demostración. Prepara sus accesos en una sesión privada de operador con `python -m app.access_recovery --email CORREO --output /ruta/privada/archivo.credentials.json`. Usa el token de recuperación en el dominio HTTPS de la demostración. Para los médicos sin vincular, usa `python -m app.provision_doctors --output /ruta/privada/doctores.credentials.json`. Para una cuenta médica ya vinculada, usa la recuperación administrativa y la entrega privada documentada. Render gratuito no incluye shell; en ese caso, ejecuta el aprovisionamiento desde un entorno local autorizado que alcance la base de demostración. No publiques credenciales, URLs privadas de base de datos ni archivos de recuperación.
 
+## Arranque y primera visita
+
+La imagen de Render compila los módulos de Python durante la construcción. Al arrancar, `python -m app.start_render` ejecuta las migraciones y arranca Uvicorn en el mismo proceso. Solo importa y ejecuta la carga de datos ficticios si se habilita expresamente. Si una migración o la carga solicitada falla, el servidor no abre el puerto. La comprobación de salud sigue consultando PostgreSQL.
+
+Al preparar una demo, la aplicación consulta una vez la agenda de cada médico para los próximos 21 días. Así evita 630 consultas individuales y conserva las franjas existentes. En el navegador solo se almacenan los archivos JS y CSS de Vite con identificador de contenido. El HTML y las respuestas de la API mantienen `Cache-Control: no-store`.
+
+### Cómo se midió
+
+Se comparó la imagen de `21f1b83` con la optimizada en Docker, con 0,5 CPU, 512 MiB y la misma base local de PostgreSQL 17 ya migrada. Se alternaron cinco arranques por versión, con la carga de datos desactivada. La mediana desde el inicio del sondeo hasta el primer `GET /api/health` correcto pasó de **5,39 s a 2,98 s**. Cada vez se verificaron también `/login`, `/api/config` y una ruta inexistente de la API.
+
+La medición local excluye el tiempo que Render tarda en reactivar una instancia suspendida. Para distinguir ambas esperas, compara el tiempo total de la primera petición con la línea `VITALSYNC startup` de los registros. Esta indica cuánto tardan las migraciones, la carga opcional y la importación de la aplicación. Durante la reactivación se puede [ver el recorrido de 72 segundos](https://miguel-arbelaez-portfolio.onrender.com/media/vitalsync-demo.mp4).
+
 ## Ensayo antes de presentar
 
 1. Abre la URL HTTPS en dos equipos o perfiles de navegador y comprueba que `/api/health` devuelve `ok`.

@@ -14,6 +14,7 @@ RUN pip install --no-cache-dir -r requirements.lock
 COPY backend/alembic.ini ./
 COPY backend/alembic ./alembic
 COPY backend/app ./app
+RUN python -m compileall -q app alembic
 COPY --from=frontend /frontend/dist ./web
 ENV COOKIE_SECURE=true VITALSYNC_STARTUP_SEED=false
-CMD ["sh", "-c", "alembic upgrade head && python -m app.seed && exec uvicorn app.render:app --host 0.0.0.0 --port ${PORT:-10000} --no-access-log"]
+CMD ["python", "-m", "app.start_render"]
