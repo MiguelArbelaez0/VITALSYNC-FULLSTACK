@@ -55,7 +55,9 @@ async def browser_security(request: Request, call_next):
     record(request,response.status_code)
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'same-origin'
-    response.headers['Cache-Control'] = 'no-store'
+    # Only the static mount may opt versioned public assets into caching.
+    if not request.scope['path'].startswith('/assets/') or 'Cache-Control' not in response.headers:
+        response.headers['Cache-Control'] = 'no-store'
     return response
 
 @app.exception_handler(IntegrityError)
