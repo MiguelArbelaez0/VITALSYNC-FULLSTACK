@@ -12,7 +12,7 @@
 
 **React · TypeScript · FastAPI · PostgreSQL · Docker · LiveKit**
 
-[**Abrir la demo en Render**](https://vitalsync-demo.onrender.com/login) · [**Ver las rutas públicas**](#demo-en-render) · [**Ejecutar el proyecto**](#ejecución-local) · [**Consultar las pruebas**](#pruebas-y-validación) · [**Versión 1.2.0**](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.2.0)
+[**Abrir la demo en Render**](https://vitalsync-demo.onrender.com/) · [**Ver las rutas públicas**](#demo-en-render) · [**Ejecutar el proyecto**](#ejecución-local) · [**Consultar las pruebas**](#pruebas-y-validación) · [**Versión 1.2.0**](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/releases/tag/v1.2.0)
 
 ![Interfaz de videoconsulta de VITALSYNC en un entorno de prueba](docs/screenshots/livekit-room-desktop.png)
 
@@ -30,7 +30,7 @@ Este proyecto demuestra especialmente el trabajo con **reglas de negocio, autori
 
 **Reto.** En un proyecto de Ingeniería de Sistemas en CEIPA, el equipo reprodujo procesos de citas y videoconsultas para pacientes, médicos y personal administrativo.
 
-[Ver la demo breve (1 min 12 s, MP4)](https://raw.githubusercontent.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/develop/docs/demo/vitalsync-demo.mp4) · [Abrir la demo interactiva](https://vitalsync-demo.onrender.com/login)
+[Ver la demo breve (1 min 12 s, MP4)](https://raw.githubusercontent.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/develop/docs/demo/vitalsync-demo.mp4) · [Abrir la demo interactiva](https://vitalsync-demo.onrender.com/)
 
 El video recorre el flujo con capturas de la aplicación y datos ficticios. También puedes seguir la guía escrita de esta sección.
 
@@ -38,9 +38,13 @@ El video recorre el flujo con capturas de la aplicación y datos ficticios. Tamb
 
 **Verificación.** El PR registra cinco pruebas de LiveKit y la compilación de React. El cambio incluye una prueba de regresión que permite el ingreso anticipado de ambos participantes autorizados y rechaza el ingreso tras el vencimiento. La entrega v1.2.0 verificó el acceso del paciente con Google y el flujo de videoconsulta hasta la finalización en la demo de Render. [Cambios y pruebas del PR #3](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/3/files) · [Entrega v1.2.0](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/6).
 
-1. Abre la [demo académica](https://vitalsync-demo.onrender.com/login) y selecciona **Continuar con Google** para entrar como paciente. Para una cuenta nueva, completa el registro con datos ficticios.
-2. En **Mis citas**, elige **Prueba una videollamada ahora**, selecciona al médico de demostración y pulsa **Confirmar y entrar**. Deberías ver la sala de LiveKit.
-3. Usa la [captura de la consulta finalizada](docs/screenshots/livekit-finished-desktop.png) para ver el resultado del flujo. La finalización desde la agenda requiere una cuenta médica autorizada.
+**Arranque de la API.** En el [PR #7](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/pull/7) unifiqué las migraciones y el inicio del servidor en un solo proceso. La mediana hasta la primera respuesta correcta de `/api/health` pasó de **5,39 s a 2,98 s**. Comparé cinco arranques por versión en Docker local, con 0,5 CPU, 512 MiB y la misma base de datos ya migrada. La medición excluye la reactivación de Render y la carga del navegador. [Método de medición](docs/RENDER-DEMO.md) · [Pruebas automatizadas](https://github.com/MiguelArbelaez0/VITALSYNC-FULLSTACK/actions/runs/48676656685).
+
+### Cómo probar la demo
+
+1. Abre la [portada](https://vitalsync-demo.onrender.com/) y crea una cuenta de paciente con datos ficticios y una contraseña exclusiva para la prueba.
+2. En **Buscar médicos**, filtra por especialidad y elige **Ver perfil y disponibilidad** para consultar los horarios. No hace falta reservar una cita.
+3. La videollamada instantánea requiere una cuenta de demostración autorizada. Puedes ver el recorrido en el video y consultar la [captura de la consulta finalizada](docs/screenshots/livekit-finished-desktop.png).
 
 [Ver más capturas](#recorrido-visual) · [Consultar OpenAPI](https://vitalsync-demo.onrender.com/docs)
 
